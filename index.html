@@ -33,10 +33,23 @@ img{max-width:100%;display:block}
 .ds-toggle.on{border-color:#fff}
 .legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chip{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:4px;line-height:1.6;font-family:Jost,sans-serif;text-transform:none;letter-spacing:0}
-.chip.new{background:var(--new-bg);color:var(--new)}
-.chip.adapt{background:var(--adapt-bg);color:var(--adapt)}
-.chip.exist{background:var(--exist-bg);color:var(--exist)}
-.chip.data{background:var(--data);color:#5b4b00}
+.chip.new{background:#1f8a4c;color:#fff}
+.chip.adapt{background:#e07b1a;color:#fff}
+.chip.exist{background:#8a8580;color:#fff}
+
+/* Légende détaillée */
+.key{display:none;background:#fff;border-bottom:1px solid var(--line);font-family:Jost,sans-serif;font-size:13.5px}
+body.annot .key{display:block}
+.key .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;padding-bottom:16px}
+.key div{border-radius:8px;padding:12px 14px;border-left:6px solid}
+.key b{display:block;font-weight:500;font-size:14px;margin-bottom:2px}
+.key .k1{background:#f1efed;border-color:#8a8580}
+.key .k2{background:#fdf0e2;border-color:#e07b1a}
+.key .k3{background:#e3f4ea;border-color:#1f8a4c}
+@media (max-width:820px){.key .wrap{grid-template-columns:1fr}}
+.ann-box:has(.chip.new){border-left:8px solid #1f8a4c}
+.ann-box:has(.chip.adapt){border-left:8px solid #e07b1a}
+.ann-box:has(.chip.exist){border-left:8px solid #8a8580}
 
 /* Annotations */
 .blk{position:relative}
@@ -48,8 +61,14 @@ body.annot .ann{display:block}
 .ann-box b{font-weight:500}
 .ann-box ul{margin:6px 0 0;padding-left:18px}
 .ann-box code{background:#2a2a2a;padding:1px 5px;border-radius:3px;font-size:12px}
-.d{background:var(--data);color:#4a3d00;border-radius:3px;padding:0 4px;font-style:normal;white-space:nowrap}
-body:not(.annot) .d{background:transparent;color:inherit;padding:0}
+.d{border-radius:3px;padding:0 4px;font-style:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.d.k{background:#ecebe9;color:#3d3a37;outline:1px dashed #8a8580}
+.d.i{background:#fde2c4;color:#6b3a06}
+.d.n{background:#c9eed7;color:#0f4d2a}
+.d::after{content:" · " attr(data-src);font-size:10.5px;font-weight:500;opacity:.85;white-space:nowrap}
+body:not(.annot) .d{background:transparent;color:inherit;padding:0;outline:0}
+body:not(.annot) .d::after{content:none}
+body.annot table.tarifs td{background:#f1efed}
 
 /* Header site */
 .promo{background:var(--dark);color:#fff;font-size:12px;text-align:center;padding:6px}
@@ -203,10 +222,9 @@ body.mode-ref #proto{display:none}
   <div class="wrap">
     <div><strong>Proposition datashake</strong> · gabarit page soin + ville · exemple Hydrafacial à Paris</div>
     <div class="legend">
-      <span class="chip exist">Existant</span>
-      <span class="chip adapt">À adapter</span>
-      <span class="chip new">Nouveau</span>
-      <span class="chip data">Donnée Innerskin</span>
+      <span class="chip exist">On garde</span>
+      <span class="chip adapt">On améliore</span>
+      <span class="chip new">Nouveau · à créer</span>
     </div>
     <div class="ds-tabs">
       <button id="t-proto" class="on" onclick="setMode('proto')">Prototype</button>
@@ -218,6 +236,12 @@ body.mode-ref #proto{display:none}
 
 <!-- ===================== PROTOTYPE ===================== -->
 <div id="proto">
+
+<div class="key"><div class="wrap">
+  <div class="k1"><b>Gris · On garde</b>Déjà en place aujourd'hui sur le site (page soin ou « Nos adresses »). Repris tel quel, rien à faire.</div>
+  <div class="k2"><b>Orange · On améliore</b>L'info existe déjà chez Innerskin (fiches Google des centres, outil de réservation, page soin) mais n'est pas sur la page. On la remonte ou on l'adapte à la ville. La source est indiquée.</div>
+  <div class="k3"><b>Vert · Nouveau</b>N'existe nulle part aujourd'hui. À créer ou à fournir par Innerskin (chiffres internes, textes locaux, portraits), ou proposé par nous et à valider.</div>
+</div></div>
 
 <div class="promo">PRIVILÈGE DAYS · jusqu'à 3 séances d'épilation laser offertes</div>
 <header class="site-head">
@@ -231,7 +255,7 @@ body.mode-ref #proto{display:none}
 <div class="wrap crumbs" id="b0">
   <a href="#">Accueil</a><span>›</span><a href="#">Nos soins</a><span>›</span><a href="#">Hydrafacial®</a><span>›</span>Paris
 </div>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">0</span><b>Fil d'Ariane</b><span class="chip new">Nouveau</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">0</span><b>Fil d'Ariane</b><span class="chip new">Nouveau · à créer</span></div>
 Accueil › Nos soins › Hydrafacial® › Paris. Il rattache la page ville à sa page mère, pour Google comme pour la cliente. Balisage <code>BreadcrumbList</code>. Aucun travail éditorial, il se génère depuis les deux champs « soin » et « ville ».</div></div>
 
 <!-- 1 HERO -->
@@ -240,13 +264,13 @@ Accueil › Nos soins › Hydrafacial® › Paris. Il rattache la page ville à 
   <div class="hero-txt">
     <div class="kicker">12 centres à Paris</div>
     <h1 class="display">Hydrafacial® à Paris</h1>
-    <p>Nettoyer, extraire, hydrater, en une séance de <em class="d">[durée]</em>, dans l'un de nos 12 centres parisiens, du Marais à Passy. Votre Skin Expert adapte le soin à votre peau, à la pollution et au rythme de la ville.</p>
+    <p>Nettoyer, extraire, hydrater, en une séance de <em class="d i" data-src="outil de réservation">[durée]</em>, dans l'un de nos 12 centres parisiens, du Marais à Passy. Votre Skin Expert adapte le soin à votre peau, à la pollution et au rythme de la ville.</p>
     <div class="pills"><span class="pill">Sans éviction sociale</span><span class="pill">Tous types de peau</span><span class="pill">Dès 180 €</span></div>
     <div class="btns"><a class="btn" href="#centres">Choisir mon centre à Paris</a><a class="btn ghost" href="#">Réserver · à partir de 180 €</a></div>
-    <div class="trust"><span><b class="d">[4,x/5]</b> note Google moyenne des centres parisiens</span><span><b class="d">[x xxx]</b> avis</span><span>Prochain créneau <b class="d">[aujourd'hui 18h30, Opéra]</b></span></div>
+    <div class="trust"><span><b class="d i" data-src="fiches Google des centres">[4,x/5]</b> note Google moyenne des centres parisiens</span><span><b class="d i" data-src="fiches Google des centres">[x xxx]</b> avis</span><span>Prochain créneau <b class="d i" data-src="outil de réservation">[aujourd'hui 18h30, Opéra]</b></span></div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">1</span><b>Hero</b><span class="chip adapt">À adapter</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">1</span><b>Hero</b><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></div>
 Même bloc que la page soin, avec trois différences.
 <ul>
 <li><b>H1 « Hydrafacial® à Paris »</b>, généré depuis soin + ville. C'est la requête exacte (« hydrafacial paris »).</li>
@@ -258,12 +282,12 @@ Les CTA envoient vers le bloc centres (choix du centre) plutôt que vers une ré
 <!-- 2 BANDEAU -->
 <div class="facts blk" id="b2">
   <div><span>Éviction sociale</span>Aucune</div>
-  <div><span>Durée</span><em class="d">[xx min]</em></div>
+  <div><span>Durée</span><em class="d i" data-src="outil de réservation">[xx min]</em></div>
   <div><span>Idéal pour</span>Teint terne, pores encombrés</div>
   <div><span>Résultats</span>Dès la première séance</div>
   <div><span>Centres à Paris</span>12 adresses</div>
 </div>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">2</span><b>Bandeau des informations clés</b><span class="chip exist">Existant</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">2</span><b>Bandeau des informations clés</b><span class="chip exist">On garde · déjà en place</span></div>
 Repris tel quel de la page soin. On remplace seulement la dernière colonne par le nombre de centres dans la ville (calculé automatiquement). La durée de séance manque aujourd'hui sur la page mère, c'est une info que l'on cherche avant de réserver près de chez soi.</div></div>
 
 <!-- 3 CENTRES -->
@@ -299,19 +323,19 @@ Repris tel quel de la page soin. On remplace seulement la dernière colonne par 
         </svg>
       </div>
       <div class="cards">
-        <div class="card"><h3>Paris · Marais</h3><div class="q">4e arrondissement</div><div class="row"><i>Adresse</i>59 rue des Francs-Bourgeois, 75004</div><div class="row"><i>Métro</i><span class="d">[Saint-Paul (1), Rambuteau (11)]</span></div><div class="row"><i>Horaires</i><span class="d">[lun.-sam. 10h-20h]</span></div><div class="row"><i>Avis</i><span class="d">[4,4/5 · 168 avis]</span></div><div class="row"><i>Tél.</i>01 40 24 58 80</div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
-        <div class="card"><h3>Paris · Opéra</h3><div class="q">9e arrondissement</div><div class="row"><i>Adresse</i>47 rue de la Chaussée d'Antin, 75009</div><div class="row"><i>Métro</i><span class="d">[Chaussée d'Antin-La Fayette (7, 9)]</span></div><div class="row"><i>Horaires</i><span class="d">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d">[note · nb avis]</span></div><div class="row"><i>Tél.</i>01 48 74 27 10</div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
-        <div class="card"><h3>Paris · Village Royal</h3><div class="q">8e arrondissement</div><div class="row"><i>Adresse</i>25 rue Royale, 75008</div><div class="row"><i>Métro</i><span class="d">[Madeleine (8, 12, 14)]</span></div><div class="row"><i>Horaires</i><span class="d">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d">[note · nb avis]</span></div><div class="row"><i>Tél.</i>01 42 93 38 69</div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
-        <div class="card"><h3>Paris · Montaigne</h3><div class="q">8e arrondissement</div><div class="row"><i>Adresse</i>5 rue Clément Marot, 75008</div><div class="row"><i>Métro</i><span class="d">[Alma-Marceau (9)]</span></div><div class="row"><i>Horaires</i><span class="d">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d">[note · nb avis]</span></div><div class="row"><i>Tél.</i>01 49 53 94 38</div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
-        <div class="card"><h3>Paris · Rive Gauche</h3><div class="q">7e arrondissement</div><div class="row"><i>Adresse</i>97 rue du Bac, 75007</div><div class="row"><i>Métro</i><span class="d">[Rue du Bac (12)]</span></div><div class="row"><i>Horaires</i><span class="d">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d">[note · nb avis]</span></div><div class="row"><i>Tél.</i>01 40 47 83 02</div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
-        <div class="card"><h3>Paris · Sèvres-Babylone</h3><div class="q">6e arrondissement</div><div class="row"><i>Adresse</i>14 rue du Cherche-Midi, 75006</div><div class="row"><i>Métro</i><span class="d">[Sèvres-Babylone (10, 12)]</span></div><div class="row"><i>Horaires</i><span class="d">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d">[note · nb avis]</span></div><div class="row"><i>Tél.</i>01 42 79 00 88</div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
+        <div class="card"><h3>Paris · Marais</h3><div class="q">4e arrondissement</div><div class="row"><i>Adresse</i><span class="d k" data-src="déjà sur le site">59 rue des Francs-Bourgeois, 75004</span></div><div class="row"><i>Métro</i><span class="d n" data-src="proposé par datashake, à valider">[Saint-Paul (1), Rambuteau (11)]</span></div><div class="row"><i>Horaires</i><span class="d i" data-src="fiches Google des centres">[lun.-sam. 10h-20h]</span></div><div class="row"><i>Avis</i><span class="d i" data-src="fiches Google des centres">[4,4/5 · 168 avis]</span></div><div class="row"><i>Tél.</i><span class="d k" data-src="déjà sur le site">01 40 24 58 80</span></div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
+        <div class="card"><h3>Paris · Opéra</h3><div class="q">9e arrondissement</div><div class="row"><i>Adresse</i><span class="d k" data-src="déjà sur le site">47 rue de la Chaussée d'Antin, 75009</span></div><div class="row"><i>Métro</i><span class="d n" data-src="proposé par datashake, à valider">[Chaussée d'Antin-La Fayette (7, 9)]</span></div><div class="row"><i>Horaires</i><span class="d i" data-src="fiches Google des centres">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d i" data-src="fiches Google des centres">[note · nb avis]</span></div><div class="row"><i>Tél.</i><span class="d k" data-src="déjà sur le site">01 48 74 27 10</span></div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
+        <div class="card"><h3>Paris · Village Royal</h3><div class="q">8e arrondissement</div><div class="row"><i>Adresse</i><span class="d k" data-src="déjà sur le site">25 rue Royale, 75008</span></div><div class="row"><i>Métro</i><span class="d n" data-src="proposé par datashake, à valider">[Madeleine (8, 12, 14)]</span></div><div class="row"><i>Horaires</i><span class="d i" data-src="fiches Google des centres">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d i" data-src="fiches Google des centres">[note · nb avis]</span></div><div class="row"><i>Tél.</i><span class="d k" data-src="déjà sur le site">01 42 93 38 69</span></div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
+        <div class="card"><h3>Paris · Montaigne</h3><div class="q">8e arrondissement</div><div class="row"><i>Adresse</i><span class="d k" data-src="déjà sur le site">5 rue Clément Marot, 75008</span></div><div class="row"><i>Métro</i><span class="d n" data-src="proposé par datashake, à valider">[Alma-Marceau (9)]</span></div><div class="row"><i>Horaires</i><span class="d i" data-src="fiches Google des centres">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d i" data-src="fiches Google des centres">[note · nb avis]</span></div><div class="row"><i>Tél.</i><span class="d k" data-src="déjà sur le site">01 49 53 94 38</span></div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
+        <div class="card"><h3>Paris · Rive Gauche</h3><div class="q">7e arrondissement</div><div class="row"><i>Adresse</i><span class="d k" data-src="déjà sur le site">97 rue du Bac, 75007</span></div><div class="row"><i>Métro</i><span class="d n" data-src="proposé par datashake, à valider">[Rue du Bac (12)]</span></div><div class="row"><i>Horaires</i><span class="d i" data-src="fiches Google des centres">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d i" data-src="fiches Google des centres">[note · nb avis]</span></div><div class="row"><i>Tél.</i><span class="d k" data-src="déjà sur le site">01 40 47 83 02</span></div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
+        <div class="card"><h3>Paris · Sèvres-Babylone</h3><div class="q">6e arrondissement</div><div class="row"><i>Adresse</i><span class="d k" data-src="déjà sur le site">14 rue du Cherche-Midi, 75006</span></div><div class="row"><i>Métro</i><span class="d n" data-src="proposé par datashake, à valider">[Sèvres-Babylone (10, 12)]</span></div><div class="row"><i>Horaires</i><span class="d i" data-src="fiches Google des centres">[horaires du centre]</span></div><div class="row"><i>Avis</i><span class="d i" data-src="fiches Google des centres">[note · nb avis]</span></div><div class="row"><i>Tél.</i><span class="d k" data-src="déjà sur le site">01 42 79 00 88</span></div><div class="acts"><a class="p" href="#">Réserver ici</a><a href="#">Itinéraire</a></div></div>
       </div>
     </div>
     <p style="text-align:center;margin-top:20px"><a class="btn ghost" href="#">Voir les 6 autres centres parisiens</a></p>
     <p style="text-align:center;font-size:13px;color:var(--ink-soft)">Aussi à proximité de Paris : <a href="#">Hydrafacial® à Levallois-Perret</a> · <a href="#">Hydrafacial® à Neuilly-sur-Seine</a> · <a href="#">Hydrafacial® à Versailles</a></p>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">3</span><b>Nos centres dans la ville (demande de Boris)</b><span class="chip new">Nouveau</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">3</span><b>Nos centres dans la ville (demande de Boris)</b><span class="chip new">Nouveau · à créer</span></div>
 Le cœur de la page et ce qui la distingue de la page mère. Ce n'est pas « votre centre » mais la liste des centres de la ville qui proposent le soin.
 <ul>
 <li><b>Une fiche par centre, alimentée par l'objet « Centre »</b> (adresse, téléphone et e-mail déjà présents dans « Nos adresses »). On y ajoute le quartier, le métro, les horaires, les coordonnées GPS, un lien de réservation direct vers le centre et la note Google de la fiche du centre.</li>
@@ -328,14 +352,14 @@ Les stations de métro indiquées sont à valider par Innerskin.</div></div>
     <h2 class="display">Venir dans nos centres parisiens</h2>
     <p class="lead">Une séance d'Hydrafacial® se glisse entre deux rendez-vous. Voici comment rejoindre nos centres facilement.</p>
     <div class="acces">
-      <div><h3>Métro et RER</h3>Chaque fiche centre indique les stations les plus proches. <em class="d">[x]</em> centres sont à moins de 5 minutes à pied d'une station.</div>
-      <div><h3>Parking</h3><em class="d">[Parkings partenaires ou publics à proximité, par centre]</em></div>
-      <div><h3>Accessibilité</h3><em class="d">[Centres accessibles PMR]</em></div>
-      <div><h3>Horaires étendus</h3><em class="d">[Centres ouverts le samedi, en soirée, le dimanche]</em></div>
+      <div><h3>Métro et RER</h3>Chaque fiche centre indique les stations les plus proches. <em class="d n" data-src="à fournir">[x]</em> centres sont à moins de 5 minutes à pied d'une station.</div>
+      <div><h3>Parking</h3><em class="d n" data-src="à fournir">[Parkings partenaires ou publics à proximité, par centre]</em></div>
+      <div><h3>Accessibilité</h3><em class="d n" data-src="à fournir">[Centres accessibles PMR]</em></div>
+      <div><h3>Horaires étendus</h3><em class="d i" data-src="fiches Google des centres">[Centres ouverts le samedi, en soirée, le dimanche]</em></div>
     </div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">4</span><b>Comment s'y rendre (demande de Boris)</b><span class="chip adapt">À adapter</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">4</span><b>Comment s'y rendre (demande de Boris)</b><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></div>
 Boris propose de réutiliser l'existant. On reprend le lien « Directions » de « Nos adresses » dans chaque fiche, et on ajoute ce bloc de synthèse au niveau de la ville. Toutes les infos viennent de l'objet Centre, rien n'est à réécrire page par page. Ces informations pratiques répondent aux questions « près de chez moi » et sont reprises par les moteurs IA dans leurs réponses locales.</div></div>
 
 <!-- 5 TEXTE LOCAL -->
@@ -345,15 +369,15 @@ Boris propose de réutiliser l'existant. On reprend le lien « Directions » de 
     <div>
       <h2 class="display">Pourquoi faire votre Hydrafacial® à Paris chez Innerskin</h2>
       <h3 style="font-weight:500;font-size:15px;margin:0 0 6px">Une peau de citadine, des besoins précis</h3>
-      <p>Entre pollution, chauffage, transports et nuits courtes, la peau parisienne accumule les impuretés et perd vite son éclat. L'Hydrafacial® à Paris répond à ce besoin en une séance, en nettoyant les pores en profondeur puis en réhydratant la peau. <em class="d">[Exemple local, besoin le plus fréquent observé par les Skin Experts parisiens]</em></p>
+      <p>Entre pollution, chauffage, transports et nuits courtes, la peau parisienne accumule les impuretés et perd vite son éclat. L'Hydrafacial® à Paris répond à ce besoin en une séance, en nettoyant les pores en profondeur puis en réhydratant la peau. <em class="d n" data-src="à fournir par les Skin Experts">[Exemple local, besoin le plus fréquent observé par les Skin Experts parisiens]</em></p>
       <h3 style="font-weight:500;font-size:15px;margin:12px 0 6px">Un soin pensé pour votre agenda</h3>
       <p>Avec 12 centres répartis entre rive droite et rive gauche, vous trouvez toujours une adresse proche de chez vous ou de votre bureau. Sans éviction sociale, vous pouvez reprendre votre journée juste après la séance.</p>
       <h3 style="font-weight:500;font-size:15px;margin:12px 0 6px">L'expertise Innerskin à Paris</h3>
-      <p>Depuis <em class="d">[année d'ouverture du premier centre parisien]</em>, nos Skin Experts ont réalisé <em class="d">[x xxx]</em> séances d'Hydrafacial® dans nos centres parisiens. Le booster le plus demandé à Paris est <em class="d">[nom du booster]</em>.</p>
+      <p>Depuis <em class="d n" data-src="à fournir">[année d'ouverture du premier centre parisien]</em>, nos Skin Experts ont réalisé <em class="d n" data-src="donnée interne à fournir">[x xxx]</em> séances d'Hydrafacial® dans nos centres parisiens. Le booster le plus demandé à Paris est <em class="d n" data-src="donnée interne à fournir">[nom du booster]</em>.</p>
     </div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">5</span><b>Texte local</b><span class="chip new">Nouveau</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">5</span><b>Texte local</b><span class="chip new">Nouveau · à créer</span></div>
 Le seul bloc vraiment rédigé à chaque page, et ce qui la protège du contenu dupliqué. 250 à 400 mots, 3 H3, avec la requête « Hydrafacial à Paris » dans le premier paragraphe.
 <ul>
 <li><b>Trois angles imposés</b> : le besoin de peau propre à la ville, la praticité (adresses, horaires), la preuve d'expertise locale.</li>
@@ -369,9 +393,9 @@ Le seul bloc vraiment rédigé à chaque page, et ce qui la protège du contenu 
     <div class="two">
       <img src="https://www.innerskin.com/cdn/shop/files/hydrafacial-004.png?v=1791625731&width=800" alt="Résultat d'une séance Hydrafacial réalisée dans un centre Innerskin">
       <div>
-        <p><b style="font-weight:500">La problématique</b> : <em class="d">[cas d'une cliente d'un centre parisien]</em></p>
-        <p><b style="font-weight:500">Le programme</b> : <em class="d">[nombre de séances, centre]</em></p>
-        <p><b style="font-weight:500">Le résultat</b> : <em class="d">[résultat constaté]</em></p>
+        <p><b style="font-weight:500">La problématique</b> : <em class="d n" data-src="à fournir">[cas d'une cliente d'un centre parisien]</em></p>
+        <p><b style="font-weight:500">Le programme</b> : <em class="d n" data-src="à fournir">[nombre de séances, centre]</em></p>
+        <p><b style="font-weight:500">Le résultat</b> : <em class="d n" data-src="à fournir">[résultat constaté]</em></p>
         <div class="stats">
           <div class="stat"><b>100 %</b><span>pores moins visibles*</span></div>
           <div class="stat"><b>90 %</b><span>ridules atténuées*</span></div>
@@ -383,7 +407,7 @@ Le seul bloc vraiment rédigé à chaque page, et ce qui la protège du contenu 
     </div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">6</span><b>Vos résultats</b><span class="chip adapt">À adapter</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">6</span><b>Vos résultats</b><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></div>
 Gabarit et chiffres de l'étude repris de la page mère. Seul le cas présenté change, avec un avant/après réalisé dans un centre de la ville, avec le nom du centre. Si Innerskin n'a pas de cas local, on garde celui de la page mère.</div></div>
 
 <!-- 7 DEROULE -->
@@ -399,14 +423,14 @@ Gabarit et chiffres de l'étude repris de la page mère. Seul le cas présenté 
     <p style="text-align:center;margin-top:28px;font-size:13.5px">Tout savoir sur le soin : <a href="#">l'Hydrafacial® en détail</a></p>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">7</span><b>Déroulé de la séance</b><span class="chip exist">Existant</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">7</span><b>Déroulé de la séance</b><span class="chip exist">On garde · déjà en place</span></div>
 Repris de la page mère en version courte : on garde les 3 étapes et on retire « Qu'est-ce que c'est », « Pour qui » et « Bénéfices clés ». La page ville renvoie vers la page mère pour le détail (lien en ancre « l'Hydrafacial® en détail »). C'est la version allégée demandée par Boris, et cela évite de dupliquer 800 mots de la page mère sur chaque ville.</div></div>
 
 <!-- 8 TARIFS -->
 <section class="s blk" id="b8">
   <div class="wrap">
     <h2 class="display">Tarifs de l'Hydrafacial® à Paris</h2>
-    <p class="lead">Tarifs identiques dans nos 12 centres parisiens. <em class="d">[à confirmer]</em></p>
+    <p class="lead">Tarifs identiques dans nos 12 centres parisiens. <em class="d k" data-src="à confirmer">[à confirmer]</em></p>
     <div class="tab-wrap"><table class="tarifs">
       <tr><th></th><th>1 séance</th><th>3 séances</th><th>5 séances</th></tr>
       <tr><td>Hydrafacial Essentiel</td><td>180 €</td><td>480 €<small>160 €/séance</small></td><td>760 €<small>152 €/séance</small></td></tr>
@@ -417,22 +441,22 @@ Repris de la page mère en version courte : on garde les 3 étapes et on retire 
     <p style="text-align:center;margin-top:20px"><a class="btn" href="#centres">Réserver dans un centre parisien</a></p>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">8</span><b>Tarifs</b><span class="chip exist">Existant</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">8</span><b>Tarifs</b><span class="chip exist">On garde · déjà en place</span></div>
 Bloc tarifs de la page mère, branché sur les mêmes données. On ajoute seulement « à Paris » dans le H2 et une ligne qui précise si les prix sont identiques dans tous les centres de la ville. « Prix hydrafacial paris » est une recherche fréquente, et afficher le prix sur la page locale répond directement à cette intention.</div></div>
 
 <!-- 9 AVIS -->
 <section class="s sand blk" id="b9">
   <div class="wrap">
     <h2 class="display">Ce que disent nos clientes à Paris</h2>
-    <p class="lead"><span class="d">[4,x/5]</span> sur <span class="d">[x xxx]</span> avis Google de nos centres parisiens</p>
+    <p class="lead"><span class="d i" data-src="fiches Google des centres">[4,x/5]</span> sur <span class="d i" data-src="fiches Google des centres">[x xxx]</span> avis Google de nos centres parisiens</p>
     <div class="reviews">
-      <div class="review"><div class="stars">★★★★★</div><p><em class="d">[Avis Google réel mentionnant Hydrafacial]</em></p><div class="meta">Centre Marais · <span class="d">[mois année]</span></div></div>
-      <div class="review"><div class="stars">★★★★★</div><p><em class="d">[Avis Google réel mentionnant Hydrafacial]</em></p><div class="meta">Centre Opéra · <span class="d">[mois année]</span></div></div>
-      <div class="review"><div class="stars">★★★★★</div><p><em class="d">[Avis Google réel mentionnant Hydrafacial]</em></p><div class="meta">Centre Rive Gauche · <span class="d">[mois année]</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p><em class="d i" data-src="fiches Google des centres">[Avis Google réel mentionnant Hydrafacial]</em></p><div class="meta">Centre Marais · <span class="d i" data-src="fiches Google des centres">[mois année]</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p><em class="d i" data-src="fiches Google des centres">[Avis Google réel mentionnant Hydrafacial]</em></p><div class="meta">Centre Opéra · <span class="d i" data-src="fiches Google des centres">[mois année]</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p><em class="d i" data-src="fiches Google des centres">[Avis Google réel mentionnant Hydrafacial]</em></p><div class="meta">Centre Rive Gauche · <span class="d i" data-src="fiches Google des centres">[mois année]</span></div></div>
     </div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">9</span><b>Avis clients des centres de la ville</b><span class="chip new">Nouveau</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">9</span><b>Avis clients des centres de la ville</b><span class="chip new">Nouveau · à créer</span></div>
 L'ancienne page avait un bloc d'avis, la page soin actuelle n'en a plus. On propose de remonter des avis Google des fiches des centres de la ville qui citent le soin, avec le nom du centre et la date. C'est la preuve sociale la plus forte pour une recherche locale.
 <ul><li>Pas de balisage <code>AggregateRating</code> sur ses propres avis : Google ne l'affiche plus pour une entreprise qui publie ses avis sur son propre site. Le bénéfice est pour la conversion et pour la lecture par les IA, pas pour les étoiles en SERP.</li></ul></div></div>
 
@@ -444,14 +468,14 @@ L'ancienne page avait un bloc d'avis, la page soin actuelle n'en a plus. On prop
     <div class="expert">
       <div class="avatar">[Photo de la ou du responsable des centres parisiens]</div>
       <div>
-        <p style="font-family:Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;font-size:14px;margin:0 0 4px" class="d">[Prénom Nom]</p>
-        <p style="margin:0 0 10px;color:var(--ink-soft)" class="d">[Fonction · centre · années d'expérience]</p>
-        <p style="margin:0" class="d">[Formation Hydrafacial, nombre de Skin Experts formés à Paris, citation courte sur les besoins des peaux parisiennes]</p>
+        <p style="font-family:Archivo,sans-serif;font-stretch:125%;text-transform:uppercase;font-size:14px;margin:0 0 4px" class="d n" data-src="à fournir">[Prénom Nom]</p>
+        <p style="margin:0 0 10px;color:var(--ink-soft)" class="d n" data-src="à fournir">[Fonction · centre · années d'expérience]</p>
+        <p style="margin:0" class="d n" data-src="à fournir">[Formation Hydrafacial, nombre de Skin Experts formés à Paris, citation courte sur les besoins des peaux parisiennes]</p>
       </div>
     </div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">10</span><b>Les Skin Experts de la ville</b><span class="chip new">Nouveau</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">10</span><b>Les Skin Experts de la ville</b><span class="chip new">Nouveau · à créer</span></div>
 Sur un sujet esthétique (YMYL), Google et les IA cherchent qui réalise le soin. Innerskin a cette info et les annuaires ne l'ont pas. Un portrait par ville suffit (responsable des centres ou Skin Expert référent), géré dans l'objet Ville et réutilisé sur tous les soins de la ville. Bloc optionnel, il ne s'affiche pas si le champ est vide.</div></div>
 
 <!-- 11 FAQ -->
@@ -460,15 +484,15 @@ Sur un sujet esthétique (YMYL), Google et les IA cherchent qui réalise le soin
     <h2 class="display">FAQ · Hydrafacial® à Paris</h2>
     <div class="faq">
       <details open><summary>Où faire un Hydrafacial® à Paris ?</summary><p>Innerskin propose Hydrafacial® dans 12 centres parisiens : Marais, Opéra, Village Royal, Montaigne, Rive Gauche, Sèvres-Babylone, Courcelles, Abbesses, Rue Montmartre, Rue du Commerce, Passy et Shangri-La. Vous pouvez réserver en ligne dans le centre de votre choix.</p></details>
-      <details><summary>Quel est le prix d'un Hydrafacial® à Paris ?</summary><p>Un Hydrafacial Essentiel coûte 180 € la séance dans nos centres parisiens, 152 € la séance en programme de 5. Les versions avec boosters vont jusqu'à <span class="d">[xxx €]</span>.</p></details>
-      <details><summary>Peut-on faire un Hydrafacial® pendant la pause déjeuner ?</summary><p>Oui. La séance dure <span class="d">[xx minutes]</span> et ne laisse aucune rougeur visible. Plusieurs centres sont situés dans les quartiers de bureaux (Opéra, Village Royal, Montaigne).</p></details>
-      <details><summary>Quels centres sont ouverts le samedi ou en soirée ?</summary><p><span class="d">[Liste des centres et horaires étendus]</span></p></details>
-      <details><summary>La pollution parisienne justifie-t-elle un Hydrafacial® régulier ?</summary><p><span class="d">[Réponse des Skin Experts sur la fréquence conseillée pour une peau exposée à la pollution urbaine]</span></p></details>
-      <details><summary>Peut-on offrir un Hydrafacial® à Paris ?</summary><p><span class="d">[Carte cadeau valable dans tous les centres parisiens, oui ou non]</span></p></details>
+      <details><summary>Quel est le prix d'un Hydrafacial® à Paris ?</summary><p>Un Hydrafacial Essentiel coûte 180 € la séance dans nos centres parisiens, 152 € la séance en programme de 5. Les versions avec boosters vont jusqu'à <span class="d k" data-src="déjà sur la page soin">480 €</span>.</p></details>
+      <details><summary>Peut-on faire un Hydrafacial® pendant la pause déjeuner ?</summary><p>Oui. La séance dure <span class="d i" data-src="outil de réservation">[xx minutes]</span> et ne laisse aucune rougeur visible. Plusieurs centres sont situés dans les quartiers de bureaux (Opéra, Village Royal, Montaigne).</p></details>
+      <details><summary>Quels centres sont ouverts le samedi ou en soirée ?</summary><p><span class="d i" data-src="fiches Google des centres">[Liste des centres et horaires étendus]</span></p></details>
+      <details><summary>La pollution parisienne justifie-t-elle un Hydrafacial® régulier ?</summary><p><span class="d n" data-src="à fournir par les Skin Experts">[Réponse des Skin Experts sur la fréquence conseillée pour une peau exposée à la pollution urbaine]</span></p></details>
+      <details><summary>Peut-on offrir un Hydrafacial® à Paris ?</summary><p><span class="d n" data-src="à confirmer">[Carte cadeau valable dans tous les centres parisiens, oui ou non]</span></p></details>
     </div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">11</span><b>FAQ locale</b><span class="chip adapt">À adapter</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">11</span><b>FAQ locale</b><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></div>
 Même composant que la FAQ de la page mère, avec d'autres questions. 6 à 8 questions locales, sans reprendre celles de la page mère (douleur, grossesse, contre-indications restent sur la page mère). La première question est toujours « Où faire [soin] à [ville] ? » avec la liste des centres. Balisage <code>FAQPage</code>.</div></div>
 
 <!-- 12 MAILLAGE -->
@@ -500,7 +524,7 @@ Même composant que la FAQ de la page mère, avec d'autres questions. 6 à 8 que
     </div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">12</span><b>Maillage local</b><span class="chip new">Nouveau</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">12</span><b>Maillage local</b><span class="chip new">Nouveau · à créer</span></div>
 Deux listes générées automatiquement, sans travail éditorial.
 <ul>
 <li><b>Les autres soins dans la même ville</b> : c'est le cocon local. Ordre par priorité business (Hydrafacial, diagnostic, EMSCULPT NEO avant l'épilation laser).</li>
@@ -522,7 +546,7 @@ Deux listes générées automatiquement, sans travail éditorial.
     </div>
   </div>
 </section>
-<div class="ann"><div class="ann-box"><div class="head"><span class="num">13</span><b>Produits recommandés</b><span class="chip exist">Existant</span></div>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">13</span><b>Produits recommandés</b><span class="chip exist">On garde · déjà en place</span></div>
 Repris tel quel de la page mère. On ajoute seulement que les produits sont disponibles dans les centres de la ville. Ce bloc fait le lien entre soin en centre et mésocosmétique, un objectif business d'Innerskin.</div></div>
 
 <footer class="site"><div class="wrap">© 2026 Innerskin · Maquette non contractuelle, proposition datashake</div></footer>
@@ -535,7 +559,7 @@ Repris tel quel de la page mère. On ajoute seulement que les produits sont disp
   <div class="sub">Proposition datashake pour Innerskin et Colorz · 27 novembre 2026 · exemple Hydrafacial à Paris</div>
 
   <div class="toc">
-    <a href="#r1">1. Pourquoi ces pages</a><a href="#r2">2. Ce que Boris attend</a><a href="#r3">3. Nos principes</a><a href="#r4">4. Bloc par bloc</a><a href="#r5">5. Modèle de contenu Shopify</a><a href="#r6">6. SEO technique</a><a href="#r7">7. Données à fournir</a><a href="#r8">8. Ordre de production</a><a href="#r9">9. Questions ouvertes</a>
+    <a href="#r1">1. Pourquoi ces pages</a><a href="#r2">2. Ce que Boris attend</a><a href="#r3">3. Nos principes</a><a href="#r4">4. Bloc par bloc</a><a href="#r5">5. Modèle de contenu Shopify</a><a href="#r6">6. SEO technique</a><a href="#r7">7. État des données</a><a href="#r8">8. Ordre de production</a><a href="#r9">9. Questions ouvertes</a>
   </div>
 
   <h2 id="r1">1. Pourquoi ces pages comptent</h2>
@@ -585,20 +609,20 @@ Repris tel quel de la page mère. On ajoute seulement que les produits sont disp
   <h2 id="r4">4. Le gabarit bloc par bloc</h2>
   <table>
     <tr><th>#</th><th>Bloc</th><th>Statut</th><th>Source du contenu</th></tr>
-    <tr><td>0</td><td>Fil d'Ariane</td><td><span class="chip new">Nouveau</span></td><td>Automatique (soin + ville)</td></tr>
-    <tr><td>1</td><td>Hero, H1 « [Soin] à [Ville] », chapô local, réassurance</td><td><span class="chip adapt">À adapter</span></td><td>Chapô rédigé + données des centres</td></tr>
-    <tr><td>2</td><td>Bandeau des infos clés</td><td><span class="chip exist">Existant</span></td><td>Objet Soin + nombre de centres</td></tr>
-    <tr><td>3</td><td>Nos centres dans la ville</td><td><span class="chip new">Nouveau</span></td><td>Objet Centre</td></tr>
-    <tr><td>4</td><td>Venir dans nos centres</td><td><span class="chip adapt">À adapter</span></td><td>Objet Centre (existant « Nos adresses »)</td></tr>
-    <tr><td>5</td><td>Texte local (3 H3)</td><td><span class="chip new">Nouveau</span></td><td>Rédigé par page</td></tr>
-    <tr><td>6</td><td>Vos résultats</td><td><span class="chip adapt">À adapter</span></td><td>Page mère ou cas local</td></tr>
-    <tr><td>7</td><td>Déroulé en 3 étapes</td><td><span class="chip exist">Existant</span></td><td>Objet Soin</td></tr>
-    <tr><td>8</td><td>Tarifs</td><td><span class="chip exist">Existant</span></td><td>Objet Soin</td></tr>
-    <tr><td>9</td><td>Avis des centres de la ville</td><td><span class="chip new">Nouveau</span></td><td>Avis Google des fiches centres</td></tr>
-    <tr><td>10</td><td>Skin Experts de la ville</td><td><span class="chip new">Nouveau</span></td><td>Objet Ville (optionnel)</td></tr>
-    <tr><td>11</td><td>FAQ locale</td><td><span class="chip adapt">À adapter</span></td><td>Rédigée par page</td></tr>
-    <tr><td>12</td><td>Maillage local</td><td><span class="chip new">Nouveau</span></td><td>Automatique</td></tr>
-    <tr><td>13</td><td>Produits recommandés</td><td><span class="chip exist">Existant</span></td><td>Objet Soin</td></tr>
+    <tr><td>0</td><td>Fil d'Ariane</td><td><span class="chip new">Nouveau · à créer</span></td><td>Automatique (soin + ville)</td></tr>
+    <tr><td>1</td><td>Hero, H1 « [Soin] à [Ville] », chapô local, réassurance</td><td><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></td><td>Chapô rédigé + données des centres</td></tr>
+    <tr><td>2</td><td>Bandeau des infos clés</td><td><span class="chip exist">On garde · déjà en place</span></td><td>Objet Soin + nombre de centres</td></tr>
+    <tr><td>3</td><td>Nos centres dans la ville</td><td><span class="chip new">Nouveau · à créer</span></td><td>Objet Centre</td></tr>
+    <tr><td>4</td><td>Venir dans nos centres</td><td><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></td><td>Objet Centre (existant « Nos adresses »)</td></tr>
+    <tr><td>5</td><td>Texte local (3 H3)</td><td><span class="chip new">Nouveau · à créer</span></td><td>Rédigé par page</td></tr>
+    <tr><td>6</td><td>Vos résultats</td><td><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></td><td>Page mère ou cas local</td></tr>
+    <tr><td>7</td><td>Déroulé en 3 étapes</td><td><span class="chip exist">On garde · déjà en place</span></td><td>Objet Soin</td></tr>
+    <tr><td>8</td><td>Tarifs</td><td><span class="chip exist">On garde · déjà en place</span></td><td>Objet Soin</td></tr>
+    <tr><td>9</td><td>Avis des centres de la ville</td><td><span class="chip new">Nouveau · à créer</span></td><td>Avis Google des fiches centres</td></tr>
+    <tr><td>10</td><td>Skin Experts de la ville</td><td><span class="chip new">Nouveau · à créer</span></td><td>Objet Ville (optionnel)</td></tr>
+    <tr><td>11</td><td>FAQ locale</td><td><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></td><td>Rédigée par page</td></tr>
+    <tr><td>12</td><td>Maillage local</td><td><span class="chip new">Nouveau · à créer</span></td><td>Automatique</td></tr>
+    <tr><td>13</td><td>Produits recommandés</td><td><span class="chip exist">On garde · déjà en place</span></td><td>Objet Soin</td></tr>
   </table>
   <p>Retirés par rapport à la page mère : « Qu'est-ce que c'est », « Pour qui », « Bénéfices clés », « En action » et la FAQ générale. Ils restent sur la page mère, vers laquelle la page ville renvoie.</p>
 
@@ -623,17 +647,19 @@ Repris tel quel de la page mère. On ajoute seulement que les produits sont disp
     <li><b>Fiches Google des centres</b> : leur bouton « Site web » pointe aujourd'hui vers l'accueil. À terme, chaque fiche pointe vers une page propre à la ville ou au centre. C'est un chantier à part, à ouvrir en parallèle.</li>
   </ul>
 
-  <h2 id="r7">7. Les données dont nous avons besoin côté Innerskin</h2>
-  <p>Dans la maquette, ces données sont surlignées en jaune quand les annotations sont actives.</p>
-  <ul>
-    <li>Pour chaque centre : horaires, stations de métro (celles de la maquette sont à valider), parking, accessibilité PMR, lien de réservation direct, soins disponibles.</li>
-    <li>Durée d'une séance par soin.</li>
-    <li>Note et nombre d'avis Google par centre, et l'accès aux avis (API de la fiche Google ou outil d'avis déjà en place).</li>
-    <li>Par ville : nombre de séances réalisées par soin, booster ou option la plus demandée, année d'ouverture du premier centre.</li>
-    <li>Un portrait de Skin Expert référent par ville (facultatif).</li>
-    <li>Un cas résultats par ville si possible.</li>
-    <li>Confirmation que les tarifs sont identiques d'un centre à l'autre.</li>
-  </ul>
+  <h2 id="r7">7. Les données, ce qu'on garde, ce qu'on remonte, ce qu'on crée</h2>
+  <p>Dans la maquette, avec les annotations actives, chaque donnée est surlignée selon son état, avec sa source à côté.</p>
+  <table>
+    <tr><th>État</th><th>Données</th><th>Source</th><th>Qui agit</th></tr>
+    <tr><td><span class="chip exist">On garde</span></td><td>Adresse, téléphone et e-mail des centres, tarifs, déroulé en 3 étapes, chiffres de l'étude Hydrafacial, produits recommandés</td><td>Site actuel (page soin, « Nos adresses »)</td><td>Rien à faire, repris automatiquement</td></tr>
+    <tr><td><span class="chip adapt">On améliore</span></td><td>Horaires, note et nombre d'avis, avis clients, horaires étendus</td><td>Fiches Google des centres</td><td>Colorz (branchement) ou Innerskin (saisie)</td></tr>
+    <tr><td><span class="chip adapt">On améliore</span></td><td>Durée de séance, prochain créneau, lien de réservation par centre</td><td>Outil de réservation</td><td>Colorz, à vérifier en atelier</td></tr>
+    <tr><td><span class="chip new">Nouveau</span></td><td>Stations de métro</td><td>Proposées par datashake</td><td>Innerskin valide</td></tr>
+    <tr><td><span class="chip new">Nouveau</span></td><td>Parking, accès PMR, soins disponibles par centre</td><td>À fournir</td><td>Innerskin, une fois par centre</td></tr>
+    <tr><td><span class="chip new">Nouveau</span></td><td>Nombre de séances réalisées par ville, option la plus demandée, année d'ouverture</td><td>Données internes</td><td>Innerskin, une fois par ville</td></tr>
+    <tr><td><span class="chip new">Nouveau</span></td><td>Texte local, FAQ locale, cas résultats local, portrait Skin Expert</td><td>À rédiger ou à fournir</td><td>Innerskin avec le guide de production, datashake en relecture</td></tr>
+    <tr><td><span class="chip new">Nouveau</span></td><td>Tarifs identiques dans tous les centres, carte cadeau</td><td>À confirmer</td><td>Innerskin</td></tr>
+  </table>
 
   <h2 id="r8">8. Ordre de production proposé</h2>
   <ul>
