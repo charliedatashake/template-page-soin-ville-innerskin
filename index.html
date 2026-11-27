@@ -37,16 +37,13 @@ img{max-width:100%;display:block}
 .chip.adapt{background:#e07b1a;color:#fff}
 .chip.exist{background:#8a8580;color:#fff}
 
-/* Légende détaillée */
-.key{display:none;background:#fff;border-bottom:1px solid var(--line);font-family:Jost,sans-serif;font-size:13.5px}
+/* Légende */
+.key{display:none;background:var(--bg);border-bottom:1px solid var(--line);font-family:Jost,sans-serif;font-size:13px;color:var(--ink-soft)}
 body.annot .key{display:block}
-.key .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;padding-bottom:16px}
-.key .wrap>div{border-radius:8px;padding:12px 14px;border-left:6px solid}
-.key b{display:block;font-weight:500;font-size:14px;margin-bottom:2px}
-.key .k1{background:#f1efed;border-color:#8a8580}
-.key .k2{background:#fdf0e2;border-color:#e07b1a}
-.key .k3{background:#e3f4ea;border-color:#1f8a4c}
-@media (max-width:820px){.key .wrap{grid-template-columns:1fr}}
+.key .wrap{display:flex;gap:32px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.key b{color:var(--ink);font-weight:500}
 .ann-box:has(.chip.new){border-left:8px solid #1f8a4c}
 .ann-box:has(.chip.adapt){border-left:8px solid #e07b1a}
 .ann-box:has(.chip.exist){border-left:8px solid #8a8580}
@@ -238,9 +235,9 @@ body.mode-ref #proto{display:none}
 <div id="proto">
 
 <div class="key"><div class="wrap">
-  <div class="k1"><b>Gris · On garde</b>Déjà en place aujourd'hui sur le site (page soin ou « Nos adresses »). Repris tel quel, rien à faire.</div>
-  <div class="k2"><b>Orange · On améliore</b>L'info existe déjà chez Innerskin (fiches Google des centres, outil de réservation, page soin) mais n'est pas sur la page. On la remonte ou on l'adapte à la ville. La source est indiquée.</div>
-  <div class="k3"><b>Vert · Nouveau</b>N'existe nulle part aujourd'hui. À créer ou à fournir par Innerskin (chiffres internes, textes locaux, portraits), ou proposé par nous et à valider.</div>
+  <span><i style="background:#8a8580"></i><b>On garde</b> déjà sur le site</span>
+  <span><i style="background:#e07b1a"></i><b>On améliore</b> existe chez Innerskin, à remonter sur la page</span>
+  <span><i style="background:#1f8a4c"></i><b>Nouveau</b> à créer ou à fournir</span>
 </div></div>
 
 <div class="promo">PRIVILÈGE DAYS · jusqu'à 3 séances d'épilation laser offertes</div>
