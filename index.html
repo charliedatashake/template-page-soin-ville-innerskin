@@ -191,26 +191,6 @@ table.tarifs{width:100%;border-collapse:collapse;font-size:14px}
 
 footer.site{background:var(--dark);color:#cfc8c1;padding:40px 0;font-size:12px;margin-top:0}
 
-/* Réflexion */
-#reflexion{display:none;background:#fff;color:#101010;font-family:Inter,Jost,sans-serif;font-weight:400}
-body.mode-ref #reflexion{display:block}
-body.mode-ref #proto{display:none}
-.doc{max-width:900px;margin:0 auto;padding:48px 24px 96px;font-size:15px;line-height:1.65;color:rgba(16,16,16,.78)}
-.doc h1{font-family:Jost,sans-serif;font-weight:500;font-size:30px;color:#101010;line-height:1.25;margin:0 0 8px}
-.doc h2{font-family:Jost,sans-serif;font-weight:500;font-size:21px;color:#101010;margin:48px 0 12px}
-.doc h3{font-family:Jost,sans-serif;font-weight:500;font-size:16px;color:#101010;margin:28px 0 8px}
-.doc .sub{color:rgba(16,16,16,.6);margin-bottom:32px}
-.doc table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 20px}
-.doc th,.doc td{border-bottom:1px solid #E8E8E8;padding:9px 10px;text-align:left;vertical-align:top}
-.doc th{background:#F5F5F5;font-weight:500;color:#101010}
-.doc td.n{text-align:right;white-space:nowrap}
-.callout{background:#F3EDE8;border-radius:8px;padding:16px 20px;margin:16px 0}
-.callout b{color:#101010;font-weight:500}
-.doc ul{padding-left:20px}
-.doc li{margin-bottom:4px}
-.doc code{background:#F5F5F5;padding:1px 5px;border-radius:3px;font-size:13px}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
-.toc a{font-size:12.5px;border:1px solid #E8E8E8;border-radius:4px;padding:4px 10px;text-decoration:none;color:#101010}
 </style>
 </head>
 <body class="annot">
@@ -224,8 +204,6 @@ body.mode-ref #proto{display:none}
       <span class="chip new">Nouveau · à créer</span>
     </div>
     <div class="ds-tabs">
-      <button id="t-proto" class="on" onclick="setMode('proto')">Prototype</button>
-      <button id="t-ref" onclick="setMode('ref')">La réflexion</button>
       <button id="t-ann" class="ds-toggle on" onclick="toggleAnn()">Annotations</button>
     </div>
   </div>
@@ -549,145 +527,11 @@ Repris tel quel de la page mère. On ajoute seulement que les produits sont disp
 <footer class="site"><div class="wrap">© 2026 Innerskin · Maquette non contractuelle, proposition datashake</div></footer>
 </div>
 
-<!-- ===================== RÉFLEXION ===================== -->
-<div id="reflexion">
-<div class="doc">
-  <h1>Pages soin + ville, la réflexion derrière le gabarit</h1>
-  <div class="sub">Proposition datashake pour Innerskin et Colorz · 27 novembre 2026 · exemple Hydrafacial à Paris</div>
-
-  <div class="toc">
-    <a href="#r1">1. Pourquoi ces pages</a><a href="#r2">2. Ce que Boris attend</a><a href="#r3">3. Nos principes</a><a href="#r4">4. Bloc par bloc</a><a href="#r5">5. Modèle de contenu Shopify</a><a href="#r6">6. SEO technique</a><a href="#r7">7. État des données</a><a href="#r8">8. Ordre de production</a><a href="#r9">9. Questions ouvertes</a>
-  </div>
-
-  <h2 id="r1">1. Pourquoi ces pages comptent</h2>
-  <p>Avant la migration, le site comptait 76 pages <code>/soins-villes/</code>. Sur les 12 mois précédant la mise en ligne de Shopify (1er octobre 2025 au 13 octobre 2026), elles ont généré <b>21 068 clics</b> et 1,25 million d'impressions dans Google (source Google Search Console). Elles redirigent aujourd'hui vers la page soin générique, qui ne répond pas à une recherche locale.</p>
-  <table>
-    <tr><th>Page</th><th class="n">Clics (12 mois)</th><th class="n">Impressions</th><th class="n">Position moy.</th></tr>
-    <tr><td>hydrafacial-paris</td><td class="n">2 686</td><td class="n">176 727</td><td class="n">6,7</td></tr>
-    <tr><td>microneedling-paris</td><td class="n">1 783</td><td class="n">65 558</td><td class="n">6,5</td></tr>
-    <tr><td>diagnostic-de-peau-paris</td><td class="n">1 761</td><td class="n">63 905</td><td class="n">6,2</td></tr>
-    <tr><td>hydrafacial-versailles</td><td class="n">1 217</td><td class="n">42 815</td><td class="n">7,5</td></tr>
-    <tr><td>morpheus8-paris</td><td class="n">1 179</td><td class="n">35 109</td><td class="n">6,8</td></tr>
-    <tr><td>baby-face-lasemd-ultra-paris</td><td class="n">1 135</td><td class="n">27 774</td><td class="n">7,8</td></tr>
-    <tr><td>skinbooster-paris</td><td class="n">954</td><td class="n">25 845</td><td class="n">6,4</td></tr>
-    <tr><td>hydrafacial-levallois</td><td class="n">719</td><td class="n">35 415</td><td class="n">8,7</td></tr>
-    <tr><td>emsculpt-neo-paris</td><td class="n">665</td><td class="n">20 354</td><td class="n">10,3</td></tr>
-    <tr><td>diagnostic-de-peau-nice</td><td class="n">625</td><td class="n">24 148</td><td class="n">10,0</td></tr>
-  </table>
-  <p>Par ville, Paris pèse 13 703 clics sur 20 pages, devant Versailles (2 780), Nice (2 719) et Levallois (1 409). Hydrafacial, toutes villes confondues, pèse 5 194 clics.</p>
-  <div class="callout"><b>Ce qu'il faut retenir.</b> Ces pages répondaient à une recherche très proche de la réservation (« hydrafacial paris », « microneedling paris »). Les recréer, c'est récupérer un trafic déjà acquis, pas en conquérir un nouveau.</div>
-
-  <h2 id="r2">2. Ce que Boris attend (ticket ClickUp)</h2>
-  <ul>
-    <li>Une page proche des pages soin actuelles, un peu plus légère.</li>
-    <li>Une nouvelle section qui liste plusieurs centres, et pas un « votre centre » unique.</li>
-    <li>Une section « comment s'y rendre », en réutilisant l'existant.</li>
-    <li>Que l'équipe Innerskin puisse contribuer elle-même les couples soin + ville, comme pour les soins classiques.</li>
-    <li>Priorité à Paris, et à Hydrafacial entre autres.</li>
-  </ul>
-  <p>Méthode proposée par Colorz : un prototype de notre part, challengé en atelier avec les équipes DA et tech, comme pour le chantier Page Produit.</p>
-
-  <h2 id="r3">3. Nos principes de conception</h2>
-  <h3>Une page qui n'existe que par ce qui est local</h3>
-  <p>Le risque principal de ces pages est le contenu dupliqué. Avec plusieurs villes pour un même soin, si les pages se ressemblent, Google n'en garde qu'une. Chaque bloc du gabarit est donc soit partagé avec la page mère et volontairement court, soit alimenté par des informations propres à la ville.</p>
-  <h3>Des informations qu'Innerskin est seul à avoir</h3>
-  <p>Les annuaires et les concurrents peuvent écrire « Hydrafacial à Paris ». Ils ne peuvent pas afficher les 12 adresses Innerskin, leurs horaires, leurs avis, le prochain créneau, les Skin Experts qui réalisent le soin ou le nombre de séances faites dans la ville. Ce sont ces informations qui font ranker une page locale, qui la font citer par les moteurs IA, et qui font réserver.</p>
-  <h3>Ce qu'une page locale doit toujours afficher</h3>
-  <ul>
-    <li>Nom, adresse et téléphone de chaque centre, identiques à la fiche Google du centre.</li>
-    <li>Horaires, accès (métro, parking), accessibilité.</li>
-    <li>Prix affichés.</li>
-    <li>Avis et note des centres.</li>
-    <li>Un CTA de réservation par centre.</li>
-  </ul>
-  <h3>Pas de développement page par page</h3>
-  <p>Tout vient de trois objets réutilisables (Soin, Centre, Ville). Une page soin + ville se crée en choisissant un soin et une ville, puis en remplissant quelques champs éditoriaux. Le reste se génère.</p>
-
-  <h2 id="r4">4. Le gabarit bloc par bloc</h2>
-  <table>
-    <tr><th>#</th><th>Bloc</th><th>Statut</th><th>Source du contenu</th></tr>
-    <tr><td>0</td><td>Fil d'Ariane</td><td><span class="chip new">Nouveau · à créer</span></td><td>Automatique (soin + ville)</td></tr>
-    <tr><td>1</td><td>Hero, H1 « [Soin] à [Ville] », chapô local, réassurance</td><td><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></td><td>Chapô rédigé + données des centres</td></tr>
-    <tr><td>2</td><td>Bandeau des infos clés</td><td><span class="chip exist">On garde · déjà en place</span></td><td>Objet Soin + nombre de centres</td></tr>
-    <tr><td>3</td><td>Nos centres dans la ville</td><td><span class="chip new">Nouveau · à créer</span></td><td>Objet Centre</td></tr>
-    <tr><td>4</td><td>Venir dans nos centres</td><td><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></td><td>Objet Centre (existant « Nos adresses »)</td></tr>
-    <tr><td>5</td><td>Texte local (3 H3)</td><td><span class="chip new">Nouveau · à créer</span></td><td>Rédigé par page</td></tr>
-    <tr><td>6</td><td>Vos résultats</td><td><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></td><td>Page mère ou cas local</td></tr>
-    <tr><td>7</td><td>Déroulé en 3 étapes</td><td><span class="chip exist">On garde · déjà en place</span></td><td>Objet Soin</td></tr>
-    <tr><td>8</td><td>Tarifs</td><td><span class="chip exist">On garde · déjà en place</span></td><td>Objet Soin</td></tr>
-    <tr><td>9</td><td>Avis des centres de la ville</td><td><span class="chip new">Nouveau · à créer</span></td><td>Avis Google des fiches centres</td></tr>
-    <tr><td>10</td><td>Skin Experts de la ville</td><td><span class="chip new">Nouveau · à créer</span></td><td>Objet Ville (optionnel)</td></tr>
-    <tr><td>11</td><td>FAQ locale</td><td><span class="chip adapt">On améliore · existe, à remonter ou adapter</span></td><td>Rédigée par page</td></tr>
-    <tr><td>12</td><td>Maillage local</td><td><span class="chip new">Nouveau · à créer</span></td><td>Automatique</td></tr>
-    <tr><td>13</td><td>Produits recommandés</td><td><span class="chip exist">On garde · déjà en place</span></td><td>Objet Soin</td></tr>
-  </table>
-  <p>Retirés par rapport à la page mère : « Qu'est-ce que c'est », « Pour qui », « Bénéfices clés », « En action » et la FAQ générale. Ils restent sur la page mère, vers laquelle la page ville renvoie.</p>
-
-  <h2 id="r5">5. Modèle de contenu proposé dans Shopify</h2>
-  <p>Les pages soin actuelles sont servies sous <code>/fr-fr/pages/services/[soin]</code>. Nous proposons de construire les pages ville sur le même principe, avec des metaobjects.</p>
-  <table>
-    <tr><th>Objet</th><th>Champs</th><th>Qui remplit</th></tr>
-    <tr><td><b>Centre</b> (enrichit « Nos adresses »)</td><td>Nom, quartier, adresse, téléphone, e-mail, latitude et longitude, horaires, métro, parking, PMR, lien de réservation du centre, URL de la fiche Google, soins disponibles</td><td>Innerskin, une fois par centre</td></tr>
-    <tr><td><b>Ville</b></td><td>Nom, slug, villes voisines, portrait Skin Expert (optionnel), année d'ouverture du premier centre</td><td>Innerskin, une fois par ville</td></tr>
-    <tr><td><b>Soin + ville</b></td><td>Soin (référence), ville (référence), chapô local, texte local (3 H3), cas résultats (optionnel), FAQ locale, meta description, données chiffrées locales, case « prête à indexer »</td><td>Innerskin, par page, avec le guide de production</td></tr>
-  </table>
-  <p>Les centres affichés sur une page sont ceux de la ville qui proposent le soin. Aucune liste n'est à tenir à jour à la main.</p>
-
-  <h2 id="r6">6. SEO technique</h2>
-  <ul>
-    <li><b>URL</b> : <code>/fr-fr/pages/soins-villes/hydrafacial-paris</code>. On garde le slug historique pour faciliter la reprise.</li>
-    <li><b>Redirections</b> : les anciennes URL <code>/soins-villes/[soin]-[ville]</code> redirigent aujourd'hui vers la page soin. Il faudra les faire pointer en 301 vers la nouvelle page ville dès sa mise en ligne.</li>
-    <li><b>Title</b> : « Hydrafacial à Paris · 12 centres | Innerskin ». <b>Meta description</b> rédigée par page (soin, ville, nombre de centres, prix d'appel).</li>
-    <li><b>Données structurées</b> : <code>Service</code> (avec <code>areaServed</code> et <code>offers</code>), un <code>BeautySalon</code> par centre (adresse, geo, horaires, téléphone), <code>BreadcrumbList</code>, <code>FAQPage</code>.</li>
-    <li><b>Indexation</b> : <code>noindex</code> tant que les champs locaux ne sont pas remplis, puis canonique sur elle-même et ajout au sitemap.</li>
-    <li><b>Maillage entrant</b> : bloc « [Soin] près de chez vous » sur la page mère, liens depuis « Nos adresses ».</li>
-    <li><b>Fiches Google des centres</b> : leur bouton « Site web » pointe aujourd'hui vers l'accueil. À terme, chaque fiche pointe vers une page propre à la ville ou au centre. C'est un chantier à part, à ouvrir en parallèle.</li>
-  </ul>
-
-  <h2 id="r7">7. Les données, ce qu'on garde, ce qu'on remonte, ce qu'on crée</h2>
-  <p>Dans la maquette, avec les annotations actives, chaque donnée est surlignée selon son état, avec sa source à côté.</p>
-  <table>
-    <tr><th>État</th><th>Données</th><th>Source</th><th>Qui agit</th></tr>
-    <tr><td><span class="chip exist">On garde</span></td><td>Adresse, téléphone et e-mail des centres, tarifs, déroulé en 3 étapes, chiffres de l'étude Hydrafacial, produits recommandés</td><td>Site actuel (page soin, « Nos adresses »)</td><td>Rien à faire, repris automatiquement</td></tr>
-    <tr><td><span class="chip adapt">On améliore</span></td><td>Horaires, note et nombre d'avis, avis clients, horaires étendus</td><td>Fiches Google des centres</td><td>Colorz (branchement) ou Innerskin (saisie)</td></tr>
-    <tr><td><span class="chip adapt">On améliore</span></td><td>Durée de séance, prochain créneau, lien de réservation par centre</td><td>Outil de réservation</td><td>Colorz, à vérifier en atelier</td></tr>
-    <tr><td><span class="chip new">Nouveau</span></td><td>Stations de métro</td><td>Proposées par datashake</td><td>Innerskin valide</td></tr>
-    <tr><td><span class="chip new">Nouveau</span></td><td>Parking, accès PMR, soins disponibles par centre</td><td>À fournir</td><td>Innerskin, une fois par centre</td></tr>
-    <tr><td><span class="chip new">Nouveau</span></td><td>Nombre de séances réalisées par ville, option la plus demandée, année d'ouverture</td><td>Données internes</td><td>Innerskin, une fois par ville</td></tr>
-    <tr><td><span class="chip new">Nouveau</span></td><td>Texte local, FAQ locale, cas résultats local, portrait Skin Expert</td><td>À rédiger ou à fournir</td><td>Innerskin avec le guide de production, datashake en relecture</td></tr>
-    <tr><td><span class="chip new">Nouveau</span></td><td>Tarifs identiques dans tous les centres, carte cadeau</td><td>À confirmer</td><td>Innerskin</td></tr>
-  </table>
-
-  <h2 id="r8">8. Ordre de production proposé</h2>
-  <ul>
-    <li><b>Vague 1, Paris</b> : Hydrafacial, microneedling, diagnostic de peau, Morpheus8, Baby Face, Skinbooster, EMSCULPT NEO. Ce sont les 7 pages qui pesaient le plus.</li>
-    <li><b>Vague 2, Île-de-France</b> : Versailles, Levallois-Perret, Neuilly-sur-Seine, Saint-Germain-en-Laye, en commençant par Hydrafacial.</li>
-    <li><b>Vague 3, autres villes</b> : Nice, Lyon, Marseille, puis le reste.</li>
-  </ul>
-
-  <h2 id="r9">9. Questions à trancher en atelier</h2>
-  <ul>
-    <li>Le prochain créneau disponible peut-il être remonté depuis l'outil de réservation ?</li>
-    <li>Les avis Google des centres peuvent-ils être affichés sur le site (API, widget existant) ?</li>
-    <li>Le bloc Centres doit-il réutiliser le composant de « Nos adresses » ou un nouveau composant plus compact ?</li>
-    <li>Le title est-il paramétrable par page dans le thème Shopify ?</li>
-    <li>Pour Paris, préfère-t-on une page par ville ou, à terme, une page par centre ? Nous recommandons la ville pour commencer.</li>
-  </ul>
-</div>
-</div>
-
 <script>
-function setMode(m){
-  document.body.classList.toggle('mode-ref', m==='ref');
-  document.getElementById('t-proto').classList.toggle('on', m!=='ref');
-  document.getElementById('t-ref').classList.toggle('on', m==='ref');
-  window.scrollTo(0,0);
-}
 function toggleAnn(){
   const on=document.body.classList.toggle('annot');
   document.getElementById('t-ann').classList.toggle('on', on);
 }
-if(location.hash==='#reflexion') setMode('ref');
 </script>
 </body>
 </html>
