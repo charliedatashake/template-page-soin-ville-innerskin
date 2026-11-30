@@ -54,7 +54,7 @@ body.annot .key{display:block}
 body.annot .ann{display:block}
 .ann-box{background:var(--note-bg);color:var(--note-ink);border-radius:8px;padding:14px 18px;margin:16px 0;font-family:Jost,sans-serif;font-size:13.5px;line-height:1.55}
 .ann-box .head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
-.ann-box .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#101010;font-weight:500;font-size:12px}
+.ann-box .num{display:inline-flex;align-items:center;justify-content:center;min-width:24px;padding:0 6px;height:24px;border-radius:50%;background:#fff;color:#101010;font-weight:500;font-size:12px}
 .ann-box b{font-weight:500}
 .ann-box ul{margin:6px 0 0;padding-left:18px}
 .ann-box code{background:#2a2a2a;padding:1px 5px;border-radius:3px;font-size:12px}
@@ -294,6 +294,22 @@ Hero actuel de la page soin, sans changement de design. Seuls trois contenus cha
 <li><b>Le CTA descend vers le bloc centres</b>, pour choisir son centre avant de réserver.</li>
 </ul>
 Ni durée de séance ni prochain créneau.</div></div>
+
+<!-- 1 BIS BLOC LOCAL -->
+<section class="hero blk" id="b1b">
+  <div class="hero-img" role="img" aria-label="Centre Innerskin" style="background-image:url('https://www.innerskin.com/cdn/shop/files/hydrafacial-006.jpg?v=1791625720&width=1280')"></div>
+  <div class="hero-txt">
+    <div class="kicker" data-mono="1 centre à Nice">12 centres à Paris</div>
+    <h2 class="display" style="font-size:26px;margin:0" data-mono="Votre Hydrafacial® à Nice">Votre Hydrafacial® à Paris, près de chez vous</h2>
+    <p data-mono="Nettoyer, extraire, hydrater, dans notre centre de Nice, au 11 avenue de Suède. Votre Skin Expert adapte le soin à votre peau.">Nettoyer, extraire, hydrater, dans l'un de nos 12 centres parisiens, du Marais à Passy. Choisissez l'adresse la plus proche de chez vous ou de votre bureau, votre Skin Expert adapte le soin à votre peau.</p>
+    <div class="pills"><span class="pill">Sans éviction sociale</span><span class="pill">Dès 180 €</span></div>
+    <div class="trust" data-mono="&lt;span&gt;&lt;b class=&quot;d i&quot; data-src=&quot;fiche Google du centre&quot;&gt;[4,x/5]&lt;/b&gt; note Google du centre de Nice&lt;/span&gt;&lt;span&gt;&lt;b class=&quot;d i&quot; data-src=&quot;fiche Google du centre&quot;&gt;[xxx]&lt;/b&gt; avis&lt;/span&gt;"><span><b class="d i" data-src="fiches Google des centres">[4,x/5]</b> note Google moyenne de nos centres parisiens</span><span><b class="d i" data-src="fiches Google des centres">[x xxx]</b> avis</span></div>
+    <div class="btns"><a class="btn" href="#centres" data-mono="Réserver à Nice">Choisir mon centre à Paris</a></div>
+  </div>
+</section>
+<div class="ann"><div class="ann-box"><div class="head"><span class="num">1 bis</span><b>Bloc local, sous le hero</b><span class="chip new">Nouveau · à créer</span><span class="chip dz">Design : composant existant (image + texte)</span></div>
+Le hero reste celui de la page soin. Les preuves locales qui étaient dans notre hero V1 descendent ici, juste en dessous : nombre de centres dans la ville, note Google et nombre d'avis des centres, prix d'appel et CTA vers le choix du centre. Pour une recherche locale (« hydrafacial paris »), c'est ce qui rassure et fait cliquer dès le premier écran.
+<ul><li>Un chapô de 2 phrases propre à la ville, le reste se génère depuis les objets Centre et Ville.</li><li>Ni durée de séance ni prochain créneau.</li></ul></div></div>
 
 <!-- 2 BANDEAU -->
 <div class="facts blk" id="b2">
