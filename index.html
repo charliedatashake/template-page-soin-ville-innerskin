@@ -191,6 +191,17 @@ table.tarifs{width:100%;border-collapse:collapse;font-size:14px}
 
 footer.site{background:var(--dark);color:#cfc8c1;padding:40px 0;font-size:12px;margin-top:0}
 
+/* Prérequis SEO */
+#seo{display:none;background:#fff;color:#101010;font-family:Inter,Jost,sans-serif;font-weight:400}
+body.mode-seo #seo{display:block}
+body.mode-seo #proto{display:none}
+.doc{max-width:900px;margin:0 auto;padding:48px 24px 96px;font-size:15px;line-height:1.6;color:rgba(16,16,16,.78)}
+.doc h1{font-family:Jost,sans-serif;font-weight:500;font-size:28px;color:#101010;margin:0 0 6px}
+.doc .sub{color:rgba(16,16,16,.6);margin-bottom:28px}
+.doc table{width:100%;border-collapse:collapse;font-size:14px}
+.doc th,.doc td{border-bottom:1px solid #E8E8E8;padding:10px;text-align:left;vertical-align:top}
+.doc th{background:#F5F5F5;font-weight:500;color:#101010;width:30%}
+.doc code{background:#F5F5F5;padding:1px 5px;border-radius:3px;font-size:13px}
 </style>
 </head>
 <body class="annot">
@@ -204,6 +215,8 @@ footer.site{background:var(--dark);color:#cfc8c1;padding:40px 0;font-size:12px;m
       <span class="chip new">Nouveau · à créer</span>
     </div>
     <div class="ds-tabs">
+      <button id="t-proto" class="on" onclick="setMode('proto')">Prototype</button>
+      <button id="t-seo" onclick="setMode('seo')">Prérequis SEO</button>
       <button id="t-ann" class="ds-toggle on" onclick="toggleAnn()">Annotations</button>
     </div>
   </div>
@@ -410,8 +423,12 @@ Repris de la page mère en version courte : on garde les 3 étapes et on retire 
       <tr><th></th><th>1 séance</th><th>3 séances</th><th>5 séances</th></tr>
       <tr><td>Hydrafacial Essentiel</td><td>180 €</td><td>480 €<small>160 €/séance</small></td><td>760 €<small>152 €/séance</small></td></tr>
       <tr><td>Hydrafacial Boost</td><td>250 €</td><td>650 €<small>217 €/séance</small></td><td>1 060 €<small>212 €/séance</small></td></tr>
-      <tr><td>Hydrafacial x Microstimulation</td><td>300 €</td><td>840 €<small>280 €/séance</small></td><td>1 270 €<small>254 €/séance</small></td></tr>
+      <tr><td>Hydrafacial Drain</td><td>300 €</td><td>840 €<small>280 €/séance</small></td><td><small>Non proposé</small></td></tr>
       <tr><td>Hydrafacial Men Purity</td><td>180 €</td><td>480 €<small>160 €/séance</small></td><td>760 €<small>152 €/séance</small></td></tr>
+      <tr><td>Hydrafacial x Microstimulation</td><td>300 €</td><td>840 €<small>280 €/séance</small></td><td>1 270 €<small>254 €/séance</small></td></tr>
+      <tr><td>Hydrafacial x Microstimulation x PDRN</td><td>350 €</td><td>990 €<small>330 €/séance</small></td><td>1 520 €<small>304 €/séance</small></td></tr>
+      <tr><td>Hydrafacial x Microstimulation x Exosomes</td><td>480 €</td><td>1 300 €<small>433 €/séance</small></td><td>1 950 €<small>390 €/séance</small></td></tr>
+      <tr><td>Hydrafacial x PRX-plus</td><td>290 €</td><td>770 €<small>257 €/séance</small></td><td>1 200 €<small>240 €/séance</small></td></tr>
     </table></div>
     <p style="text-align:center;margin-top:20px"><a class="btn" href="#centres">Réserver dans un centre parisien</a></p>
   </div>
@@ -459,7 +476,7 @@ Sur un sujet esthétique (YMYL), Google et les IA cherchent qui réalise le soin
     <h2 class="display">FAQ · Hydrafacial® à Paris</h2>
     <div class="faq">
       <details open><summary>Où faire un Hydrafacial® à Paris ?</summary><p>Innerskin propose Hydrafacial® dans 12 centres parisiens : Marais, Opéra, Village Royal, Montaigne, Rive Gauche, Sèvres-Babylone, Courcelles, Abbesses, Rue Montmartre, Rue du Commerce, Passy et Shangri-La. Vous pouvez réserver en ligne dans le centre de votre choix.</p></details>
-      <details><summary>Quel est le prix d'un Hydrafacial® à Paris ?</summary><p>Un Hydrafacial Essentiel coûte 180 € la séance dans nos centres parisiens, 152 € la séance en programme de 5. Les versions avec boosters vont jusqu'à <span class="d k" data-src="déjà sur la page soin">480 €</span>.</p></details>
+      <details><summary>Quel est le prix d'un Hydrafacial® à Paris ?</summary><p>Dans nos centres parisiens, un Hydrafacial Essentiel coûte 180 € la séance, ou 152 € la séance en programme de 5 séances. Les protocoles combinés vont de 250 € à 480 € la séance (Hydrafacial x Microstimulation x Exosomes). Tous les tarifs sont détaillés dans le tableau ci-dessus.</p></details>
       <details><summary>Peut-on faire un Hydrafacial® pendant la pause déjeuner ?</summary><p>Oui. La séance dure <span class="d i" data-src="outil de réservation">[xx minutes]</span> et ne laisse aucune rougeur visible. Plusieurs centres sont situés dans les quartiers de bureaux (Opéra, Village Royal, Montaigne).</p></details>
       <details><summary>Quels centres sont ouverts le samedi ou en soirée ?</summary><p><span class="d i" data-src="fiches Google des centres">[Liste des centres et horaires étendus]</span></p></details>
       <details><summary>La pollution parisienne justifie-t-elle un Hydrafacial® régulier ?</summary><p><span class="d n" data-src="à fournir par les Skin Experts">[Réponse des Skin Experts sur la fréquence conseillée pour une peau exposée à la pollution urbaine]</span></p></details>
@@ -527,11 +544,35 @@ Repris tel quel de la page mère. On ajoute seulement que les produits sont disp
 <footer class="site"><div class="wrap">© 2026 Innerskin · Maquette non contractuelle, proposition datashake</div></footer>
 </div>
 
+<!-- ===================== PRÉREQUIS SEO ===================== -->
+<div id="seo"><div class="doc">
+  <h1>Prérequis SEO des pages soin + ville</h1>
+  <div class="sub">À respecter sur toutes les pages, quel que soit le design retenu en atelier.</div>
+  <table>
+    <tr><th>URL</th><td><code>/fr-fr/pages/soins-villes/[soin]-[ville]</code>, slug historique conservé</td></tr>
+    <tr><th>Redirections</th><td>301 des anciennes URL <code>/soins-villes/[soin]-[ville]</code> vers la nouvelle page ville (elles pointent aujourd'hui vers la page soin)</td></tr>
+    <tr><th>Title et H1</th><td>Title « [Soin] à [Ville] · [x] centres | Innerskin », H1 « [Soin] à [Ville] », meta description rédigée par page</td></tr>
+    <tr><th>Contenu unique</th><td>Chapô, texte local (250 à 400 mots) et FAQ locale propres à chaque page, aucun texte copié de la page soin</td></tr>
+    <tr><th>Indexation</th><td>Noindex tant que les champs locaux sont vides, puis canonique sur elle-même et ajout au sitemap</td></tr>
+    <tr><th>Données structurées</th><td><code>Service</code>, un <code>BeautySalon</code> par centre, <code>BreadcrumbList</code>, <code>FAQPage</code></td></tr>
+    <tr><th>Centres</th><td>Nom, adresse et téléphone identiques aux fiches Google, seuls les centres qui proposent le soin s'affichent</td></tr>
+    <tr><th>Maillage</th><td>Page soin vers ses villes, « Nos adresses » vers les pages villes, page ville vers les autres soins de la ville et le même soin dans les autres villes</td></tr>
+    <tr><th>Contribution</th><td>Pages créées par Innerskin depuis 3 objets Shopify (Soin, Centre, Ville), sans développement page par page</td></tr>
+  </table>
+</div></div>
+
 <script>
+function setMode(m){
+  document.body.classList.toggle('mode-seo', m==='seo');
+  document.getElementById('t-proto').classList.toggle('on', m!=='seo');
+  document.getElementById('t-seo').classList.toggle('on', m==='seo');
+  window.scrollTo(0,0);
+}
 function toggleAnn(){
   const on=document.body.classList.toggle('annot');
   document.getElementById('t-ann').classList.toggle('on', on);
 }
+if(location.hash==='#prerequis-seo') setMode('seo');
 </script>
 </body>
 </html>
